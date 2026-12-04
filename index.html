@@ -1,858 +1,585 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AL HARBI TRAVEL - Sidebar Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-  <style>
-    :root {
-      --sidebar-bg: #0b1736;
-      --sidebar-hover: #162856;
-      --sidebar-active: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
-      --primary: #1e3a8a;
-      --accent: #0d9488;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-    }
-    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    .hidden { display: none !important; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHT Travel Agency CRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --sidebar-bg: #ffffff;
+    --sidebar-border: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --accent: #0284c7;
+    --accent-light: #e0f2fe;
+    --accent-hover: #0369a1;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --border: #e2e8f0;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
 
-    /* LOGIN SCREEN */
-    .login-wrapper {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at top right, #1e3a8a 0%, #0b1736 60%, #060d20 100%);
-    }
-    .login-box {
-      width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 32px 28px;
-      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);
-    }
-    .brand-emblem {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 12px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1e3a8a, #0d9488);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(13,148,136,0.3);
-    }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+  body { background: var(--bg-main); color: var(--text-primary); }
 
-    /* APP SHELL WITH SIDEBAR */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
-    .sidebar {
-      width: 260px;
-      background: var(--sidebar-bg);
-      color: #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 100;
-      transition: transform 0.25s ease;
-      box-shadow: 4px 0 24px rgba(11,23,54,0.18);
-    }
-    .sidebar-brand {
-      padding: 20px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .sidebar-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #0d9488);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-    .sidebar-brand-text h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: 0.4px;
-    }
-    .sidebar-brand-text span {
-      font-size: 11px;
-      color: #94a3b8;
-    }
-    .sidebar-nav {
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-      overflow-y: auto;
-    }
-    .nav-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #64748b;
-      padding: 8px 12px 2px;
-      font-weight: 700;
-    }
-    .side-btn {
-      width: 100%;
-      margin: 0;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-align: left;
-      border: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .side-btn:hover {
-      background: var(--sidebar-hover);
-      color: #ffffff;
-      opacity: 1;
-    }
-    .side-btn.active {
-      background: var(--sidebar-active);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
-    }
-    .side-btn .ico {
-      font-size: 16px;
-      width: 22px;
-      text-align: center;
-    }
-    .sidebar-footer {
-      padding: 14px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      background: rgba(0,0,0,0.18);
-    }
-    .user-chip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 8px 10px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 8px;
-    }
-    .user-chip strong { display: block; font-size: 13px; color: #fff; }
-    .user-chip small { font-size: 10.5px; color: #38bdf8; font-weight: 700; }
-    .sidebar-footer-actions {
-      display: flex;
-      gap: 6px;
-    }
-    .sidebar-footer-actions button {
-      margin: 0;
-      padding: 8px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
+  /* LOGIN PAGE */
+  #loginScreen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e2e8f0 100%); padding: 20px;
+  }
+  .login-box {
+    background: var(--bg-card); width: 100%; max-width: 400px; padding: 36px;
+    border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+  }
+  .login-logo {
+    width: 52px; height: 52px; border-radius: 12px; background: var(--accent-light);
+    color: var(--accent); display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin: 0 auto 16px;
+  }
+  .login-box h2 { text-align: center; font-size: 22px; margin-bottom: 6px; }
+  .login-box p { text-align: center; color: var(--text-secondary); font-size: 13px; margin-bottom: 24px; }
 
-    /* MAIN CONTENT AREA */
-    .main-area {
-      flex: 1;
-      margin-left: 260px;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .topbar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .menu-toggle {
-      display: none;
-      width: auto;
-      margin: 0;
-      padding: 7px 11px;
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      font-size: 16px;
-    }
-    .page-title h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .page-title span {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .bell-btn {
-      width: auto;
-      margin: 0;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .bell-btn.has-due {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #b91c1c;
-      animation: pulseBell 1.6s infinite;
-    }
-    .bell-count {
-      background: #dc2626;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    @keyframes pulseBell {
-      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
-      70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-    }
-    .alert-pill {
-      background: #dc2626;
-      color: #fff;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
+  /* APP LAYOUT WITH CLEAN WHITE/LIGHT SIDEBAR */
+  #appContainer { display: none; min-height: 100vh; }
+  .layout { display: flex; min-height: 100vh; }
 
-    .container { max-width: 1260px; width: 100%; margin: 22px auto; padding: 0 22px; }
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(15,23,42,0.04);
-      margin-bottom: 20px;
-    }
-    .alert-card {
-      background: linear-gradient(to right, #fff7ed, #ffedd5);
-      border: 1px solid #fdba74;
-      border-left: 5px solid #ea580c;
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 20px;
-    }
+  .sidebar {
+    width: 255px; background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-border);
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; transition: 0.3s;
+  }
+  .brand {
+    padding: 20px 22px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px; background: var(--accent);
+    color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .brand-title { font-weight: 700; font-size: 16px; color: var(--text-primary); }
+  .brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 500; }
 
-    input, select, button {
-      width: 100%;
-      padding: 10px 12px;
-      margin-top: 6px;
-      margin-bottom: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 13.5px;
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
-    }
-    label { font-size: 12.5px; font-weight: 600; color: #334155; }
-    button { background: var(--primary); color: #fff; border: none; font-weight: 600; cursor: pointer; }
-    button:hover { opacity: 0.93; }
-    .btn-sm { width: auto; padding: 5px 10px; margin: 2px; font-size: 12px; border-radius: 6px; }
-    .btn-green { background: #15803d; }
-    .btn-wa { background: #16a34a; }
-    .btn-red { background: #b91c1c; }
-    .btn-amber { background: #b45309; }
-    .btn-slate { background: #475569; }
+  .nav-menu { padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+    border-radius: 10px; color: var(--text-secondary); font-size: 14px; font-weight: 500;
+    cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: 0.2s;
+  }
+  .nav-item:hover { background: #f1f5f9; color: var(--text-primary); }
+  .nav-item.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+  .nav-item i { width: 18px; text-align: center; font-size: 15px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .kpi {
-      background: #fff;
-      padding: 18px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-    }
-    .kpi span { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
-    .kpi h3 { margin: 8px 0 0; font-size: 22px; font-weight: 800; color: #0f172a; }
+  .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); }
+  .user-pill {
+    background: #f8fafc; border: 1px solid var(--border); padding: 10px 12px;
+    border-radius: 10px; margin-bottom: 10px;
+  }
+  .user-pill strong { display: block; font-size: 13px; color: var(--text-primary); }
+  .user-pill span { font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
-    .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; align-items: end; }
-    .filter-grid > div > input, .filter-grid > div > select, .filter-grid > div > button { margin-bottom: 0; }
-    .search-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
-    .search-bar input { flex: 1; min-width: 240px; margin: 0; }
-    .search-bar button { width: auto; margin: 0; }
+  /* MAIN AREA & TOPBAR */
+  .main-content { flex: 1; margin-left: 255px; display: flex; flex-direction: column; }
+  .topbar {
+    height: 66px; background: var(--bg-card); border-bottom: 1px solid var(--border);
+    padding: 0 28px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 90;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 14px; }
+  .menu-toggle { display: none; background: none; border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+  .page-heading { font-size: 18px; font-weight: 700; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 11px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { background: #f8fafc; color: #334155; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
-    tr:hover td { background: #f8fafc; }
+  /* BELL ICON & REMINDER DROPDOWN */
+  .bell-wrapper { position: relative; }
+  .bell-btn {
+    width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; color: var(--text-secondary); cursor: pointer; font-size: 17px;
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .bell-btn:hover { background: #f8fafc; color: var(--accent); }
+  .bell-badge {
+    position: absolute; top: -5px; right: -5px; background: var(--danger); color: #fff;
+    font-size: 11px; font-weight: 700; min-width: 19px; height: 19px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; padding: 0 4px;
+  }
+  .bell-dropdown {
+    display: none; position: absolute; right: 0; top: 48px; width: 340px;
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(15,23,42,0.12); z-index: 200; overflow: hidden;
+  }
+  .bell-dropdown.show { display: block; }
+  .bell-header { padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 13px; }
+  .bell-list { max-height: 300px; overflow-y: auto; }
+  .bell-item { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .bell-item:last-child { border-bottom: none; }
+  .bell-tag { display: inline-block; background: var(--danger-bg); color: var(--danger); font-weight: 600; padding: 2px 7px; border-radius: 5px; font-size: 11px; margin-bottom: 4px; }
 
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
-    .paid { background: #dcfce7; color: #166534; }
-    .pending { background: #fee2e2; color: #991b1b; }
-    .urgent { background: #ffedd5; color: #9a3412; }
+  /* WORKSPACE PANELS */
+  .workspace { padding: 24px 28px; max-width: 1350px; width: 100%; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
 
-    .ledger-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
-    .ledger-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
-    .ledger-box small { color: #64748b; display: block; font-weight: 600; }
-    .ledger-box strong { font-size: 18px; }
+  /* KPI CARDS */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 24px; }
+  .kpi-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .kpi-value { font-size: 24px; font-weight: 700; color: var(--text-primary); }
+  .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
 
-    /* Modal & Print Layouts */
-    .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.65); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 12px; overflow-y: auto; }
-    .receipt { background: #fff; width: 400px; max-width: 95vw; padding: 24px; border-radius: 12px; text-align: center; }
-    .receipt.thermal { width: 300px; padding: 14px; font-size: 12px; }
-    .receipt.a4 { width: 720px; max-width: 96vw; padding: 32px; text-align: left; }
-    .receipt.a4 .a4-head { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; }
-    .receipt-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed #cbd5e1; gap: 10px; }
-    .layout-switch { display: flex; gap: 6px; margin-bottom: 10px; }
-    .layout-switch button { margin: 0; padding: 6px 10px; font-size: 12px; background: #e2e8f0; color: #1e293b; }
-    .layout-switch button.active { background: var(--accent); color: #fff; }
-    .modal-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-    .modal-actions button { margin: 0; flex: 1; min-width: 90px; }
+  /* CARDS & FORMS */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; box-shadow: var(--shadow); margin-bottom: 22px;
+  }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .form-group label { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+  .form-control {
+    padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+    font-size: 14px; color: var(--text-primary); background: #fff; outline: none; transition: 0.2s;
+  }
+  .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+  .form-control[readonly] { background: #f1f5f9; font-weight: 600; color: var(--text-secondary); }
 
-    .sidebar-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15,23,42,0.5);
-      z-index: 90;
-    }
+  .btn {
+    padding: 10px 18px; border-radius: 9px; border: none; font-size: 14px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text-primary); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; }
 
-    @media (max-width: 900px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .sidebar-backdrop.open { display: block; }
-      .main-area { margin-left: 0; }
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-      .container { padding: 0 12px; }
-    }
+  /* TABLES */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f8fafc; color: var(--text-secondary); font-weight: 600; text-align: left; padding: 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  tr:hover td { background: #f8fafc; }
 
-    @media print {
-      body * { visibility: hidden; }
-      .printing-modal, .printing-modal * { visibility: visible; }
-      .printing-modal { position: absolute; left: 0; top: 0; background: #fff; width: 100%; padding: 0; }
-      .printing-modal .receipt.thermal { width: 80mm; max-width: 80mm; padding: 6px; box-shadow: none; }
-      .printing-modal .receipt.a4 { width: 100%; max-width: 100%; padding: 20px; box-shadow: none; }
-      .no-print { display: none !important; }
-    }
-  </style>
+  .badge { padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600; }
+  .badge-pending { background: var(--danger-bg); color: var(--danger); }
+  .badge-paid { background: var(--success-bg); color: var(--success); }
+  .badge-role { background: var(--accent-light); color: var(--accent); }
+
+  .toast {
+    position: fixed; bottom: 22px; right: 22px; background: #0f172a; color: #fff;
+    padding: 12px 20px; border-radius: 10px; font-size: 13.5px; z-index: 999;
+    display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+  }
+
+  @media (max-width: 860px) {
+    .sidebar { left: -260px; }
+    .sidebar.open { left: 0; }
+    .main-content { margin-left: 0; }
+    .menu-toggle { display: inline-block; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- LOGIN PAGE -->
-  <div id="loginPage" class="login-wrapper">
-    <div class="login-box">
-      <div class="brand-emblem">AH</div>
-      <h2 style="text-align:center; color:#0f172a; margin:0 0 4px;">AL HARBI TRAVEL</h2>
-      <p style="text-align:center; font-size:13px; color:#64748b; margin:0 0 20px;">B2B & Agency Invoice Management Portal</p>
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo"><i class="fa-solid fa-plane-departure"></i></div>
+    <h2>AHT Travel Portal</h2>
+    <p>Apne Admin ya Agent account se login karein</p>
+    <div class="form-group">
       <label>Username</label>
-      <input type="text" id="loginUser" placeholder="Enter username" />
-      <label>Password</label>
-      <input type="password" id="loginPass" placeholder="Enter password" />
-      <button onclick="login()" id="loginBtn" style="margin-top:6px;">Sign In to Portal</button>
-      <p id="loginMsg" style="color:#dc2626; font-size:13px; text-align:center; margin-bottom:0;"></p>
+      <input type="text" id="loginUser" class="form-control" placeholder="e.g. admin ya ali">
     </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" class="form-control" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="loginUser()">
+      <i class="fa-solid fa-right-to-bracket"></i> Login Karein
+    </button>
+    <div id="loginMsg" style="color:var(--danger); font-size:13px; text-align:center; margin-top:12px;"></div>
   </div>
+</div>
 
-  <!-- MAIN APP SHELL WITH LEFT SIDEBAR -->
-  <div id="appPage" class="app-shell hidden">
-    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
-
-    <!-- LEFT SIDEBAR -->
-    <aside id="appSidebar" class="sidebar">
+<!-- MAIN APPLICATION -->
+<div id="appContainer">
+  <div class="layout">
+    <!-- CLEAN WHITE/LIGHT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
       <div>
-        <div class="sidebar-brand">
-          <div class="sidebar-logo">AH</div>
-          <div class="sidebar-brand-text">
-            <h3>AL HARBI TRAVEL</h3>
-            <span>Agency & B2B Ledger</span>
+        <div class="brand">
+          <div class="brand-icon"><i class="fa-solid fa-plane"></i></div>
+          <div>
+            <div class="brand-title">AHT Travels</div>
+            <div class="brand-sub">Agency Management</div>
           </div>
         </div>
-
-        <nav class="sidebar-nav">
-          <div class="nav-label">Operations</div>
-          <button class="side-btn active" id="tabDashBtn" onclick="switchTab('dash')">
-            <span class="ico">📊</span> Dashboard & Reports
+        <nav class="nav-menu">
+          <button class="nav-item active" onclick="switchTab('tabDashboard', 'Dashboard Overview', this)">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard
           </button>
-          <button class="side-btn" id="tabNewBtn" onclick="switchTab('new')">
-            <span class="ico">➕</span> Create New Invoice
+          <button class="nav-item" onclick="switchTab('tabNewBooking', 'New Ticket Booking', this)">
+            <i class="fa-solid fa-ticket"></i> New Booking Form
           </button>
-          <button class="side-btn" id="tabLedgerBtn" onclick="switchTab('ledger')">
-            <span class="ico">📒</span> Customer Ledger
+          <button class="nav-item" onclick="switchTab('tabSearch', 'Search & Credit Recovery', this)">
+            <i class="fa-solid fa-magnifying-glass"></i> Search (Mobile / Inv)
           </button>
-
-          <div id="adminNavGroup" class="hidden">
-            <div class="nav-label" style="margin-top:8px;">B2B & Administration</div>
-            <button class="side-btn" id="tabSuppliersBtn" onclick="switchTab('suppliers')">
-              <span class="ico">🏢</span> Suppliers (B2B Sheets)
-            </button>
-            <button class="side-btn" id="tabUsersBtn" onclick="switchTab('users')">
-              <span class="ico">👥</span> Manage Users
-            </button>
-          </div>
-
-          <div class="nav-label" style="margin-top:8px;">Quick Actions</div>
-          <button class="side-btn" onclick="openTomorrowFlightModal()">
-            <span class="ico">🔔</span> Tomorrow Flight Alerts
+          <button class="nav-item" onclick="switchTab('tabRefund', 'Ticket Refund Form', this)">
+            <i class="fa-solid fa-rotate-left"></i> Refund Form
           </button>
-          <button class="side-btn" onclick="loadDashboard(true)">
-            <span class="ico">🔄</span> Refresh Live Data
+          <button class="nav-item admin-only" style="display:none;" onclick="switchTab('tabSuppliers', 'Supplier Ledgers', this)">
+            <i class="fa-solid fa-building"></i> Supplier Balances
+          </button>
+          <button class="nav-item admin-only" style="display:none;" onclick="switchTab('tabUsers', 'User Management', this)">
+            <i class="fa-solid fa-users-gear"></i> User Management
           </button>
         </nav>
       </div>
-
       <div class="sidebar-footer">
-        <div class="user-chip">
-          <div>
-            <strong id="welcomeUser">User</strong>
-            <small id="roleBadge">ROLE</small>
-          </div>
-          <span style="font-size:18px;">✈️</span>
+        <div class="user-pill">
+          <strong id="sideUserName">User</strong>
+          <span id="sideUserRole">Role</span>
         </div>
-        <div class="sidebar-footer-actions">
-          <button class="btn-slate" onclick="toggleSound()">🔊 <span id="soundState">ON</span></button>
-          <button class="btn-red" onclick="logout()">Logout</button>
-        </div>
+        <button class="btn btn-outline" style="width:100%;" onclick="logout()">
+          <i class="fa-solid fa-power-off"></i> Logout
+        </button>
       </div>
     </aside>
 
-    <!-- RIGHT MAIN WORKSPACE -->
-    <div class="main-area">
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="menu-toggle" onclick="toggleMobileSidebar(true)">☰</button>
-          <div class="page-title">
-            <h2 id="currentPageTitle">Dashboard & Reports</h2>
-            <span id="currentPageSub">Real-time bookings, credit recovery & supplier overview</span>
-          </div>
-        </div>
-
-        <div class="topbar-right">
-          <span id="alertBadge" class="alert-pill hidden" onclick="clearAlertBadge()" style="cursor:pointer;">0 New Updates</span>
-          <button id="bellIconBtn" class="bell-btn" title="1 Day Before Flight Balance Reminders" onclick="openTomorrowFlightModal()">
-            🔔 Tomorrow Flights <span id="bellCount" class="bell-count">0</span>
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+            <i class="fa-solid fa-bars"></i>
           </button>
+          <h1 class="page-heading" id="topPageTitle">Dashboard Overview</h1>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="btn btn-outline btn-sm" onclick="loadDashboardData()">
+            <i class="fa-solid fa-arrows-rotate"></i> Refresh
+          </button>
+          <!-- BELL ICON FOR 2-DAY FLIGHT REMINDER -->
+          <div class="bell-wrapper">
+            <button class="bell-btn" onclick="document.getElementById('bellDropdown').classList.toggle('show')">
+              <i class="fa-solid fa-bell"></i>
+              <span class="bell-badge" id="bellCount">0</span>
+            </button>
+            <div class="bell-dropdown" id="bellDropdown">
+              <div class="bell-header">Flight Reminders (Agle 2 Din)</div>
+              <div class="bell-list" id="bellList">
+                <div class="bell-item" style="color:var(--text-muted);">Koi upcoming flight reminder nahi hai.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
-      <div class="container">
-        <!-- DASHBOARD, PRE-FLIGHT ALERTS & REPORTS SECTION -->
-        <div id="dashSection">
-          <div id="preFlightAlertBox" class="alert-card hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <div>
-                <strong style="color:#9a3412; font-size:15px;">Pre-Flight Pending Balance Alerts (Next 5 Days)</strong>
-                <div style="font-size:12px; color:#7c2d12;">Passengers with upcoming travel dates who still have pending credit.</div>
-              </div>
-              <span id="preFlightCountBadge" class="badge urgent">0 Upcoming</span>
-            </div>
-            <div style="overflow-x:auto;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Inv #</th>
-                    <th>Passenger</th>
-                    <th>Mobile</th>
-                    <th>Travel Date</th>
-                    <th>Pending</th>
-                    <th>Reminder</th>
-                  </tr>
-                </thead>
-                <tbody id="preFlightTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
+      <div class="workspace">
+        <!-- 1. DASHBOARD TAB -->
+        <div id="tabDashboard" class="tab-panel active">
           <div class="kpi-grid">
-            <div class="kpi"><span>Filtered Invoices</span><h3 id="kpiTotalInv">0</h3></div>
-            <div class="kpi" style="border-left-color:#0284c7;"><span>Total Sale</span><h3 id="kpiSale">0</h3></div>
-            <div class="kpi" style="border-left-color:#16a34a;"><span>Total Jama (Paid)</span><h3 id="kpiPaid">0</h3></div>
-            <div class="kpi" style="border-left-color:#dc2626;"><span>Pending Credit</span><h3 id="kpiPending">0</h3></div>
-            <div class="kpi" id="profitCard" style="border-left-color:#7c3aed;"><span>Total Profit</span><h3 id="kpiProfit">0</h3></div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Pending Credit (Baqaya)</span><i class="fa-solid fa-clock" style="color:var(--danger);"></i></div>
+              <div class="kpi-value" id="kpiPending" style="color:var(--danger);">0</div>
+              <div class="kpi-sub" id="kpiScopeNote">Aapka total pending credit</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Today's Sale (Aaj ki Sale)</span><i class="fa-solid fa-sack-dollar" style="color:var(--accent);"></i></div>
+              <div class="kpi-value" id="kpiDailySale">0</div>
+              <div class="kpi-sub">Aaj ki total ticket sales</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Today's Profit (Aaj ka Munafa)</span><i class="fa-solid fa-chart-line" style="color:var(--success);"></i></div>
+              <div class="kpi-value" id="kpiDailyProfit" style="color:var(--success);">0</div>
+              <div class="kpi-sub">Sale minus Net amount</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Total Bookings</span><i class="fa-solid fa-plane-circle-check" style="color:var(--warning);"></i></div>
+              <div class="kpi-value" id="kpiTotalBookings">0</div>
+              <div class="kpi-sub">Total invoices issued</div>
+            </div>
           </div>
 
           <div class="card">
-            <div class="filter-grid">
-              <div>
-                <label>From Date</label>
-                <input type="date" id="filterFromDate" onchange="applyAllFilters()" />
-              </div>
-              <div>
-                <label>To Date</label>
-                <input type="date" id="filterToDate" onchange="applyAllFilters()" />
-              </div>
-              <div id="agentFilterWrap" class="hidden">
-                <label>Agent / User</label>
-                <select id="filterAgent" onchange="applyAllFilters()">
-                  <option value="ALL">All Agents</option>
-                </select>
-              </div>
-              <div>
-                <label>Supplier Filter</label>
-                <select id="filterSupplier" onchange="applyAllFilters()">
-                  <option value="ALL">All Suppliers</option>
-                </select>
-              </div>
-              <div>
-                <label>Quick Period</label>
-                <select id="filterMonthPreset" onchange="applyMonthPreset()">
-                  <option value="ALL">All Dates</option>
-                  <option value="THIS_MONTH">This Month</option>
-                  <option value="PENDING_ONLY">Pending Credit Only</option>
-                </select>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <button onclick="resetFilters()" class="btn-slate">Reset</button>
-                <button onclick="exportFilteredCsv()" class="btn-green">Export CSV</button>
-              </div>
+            <div class="card-title">
+              <span>Recent Bookings & Pending Status</span>
             </div>
-
-            <div class="search-bar">
-              <input type="text" id="searchInput" onkeyup="handleSearchInput(event)" placeholder="Scan Barcode or Search Invoice No (e.g. AHT01) / Mobile / Supplier..." />
-              <button onclick="openMatchedBarcode()" class="btn-slate">Scan / Open Barcode</button>
-            </div>
-
-            <div style="overflow-x:auto;">
+            <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Inv #</th>
+                    <th>Invoice</th>
                     <th>Date</th>
                     <th>Agent</th>
-                    <th>Customer</th>
+                    <th>Passenger</th>
                     <th>Mobile</th>
                     <th>PNR / Ticket</th>
-                    <th>Travel</th>
+                    <th>Travel Date</th>
+                    <th>Trip</th>
+                    <th>Supplier</th>
+                    <th>Net</th>
+                    <th>Sale</th>
+                    <th>Profit</th>
+                    <th>Pending</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. NEW BOOKING FORM TAB -->
+        <div id="tabNewBooking" class="tab-panel">
+          <div class="card">
+            <div class="card-title"><span>New Ticket Entry Form</span></div>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Auto Invoice Number</label>
+                  <input type="text" id="fInvoice" class="form-control" readonly value="AHT01">
+                </div>
+                <div class="form-group">
+                  <label>Auto Date</label>
+                  <input type="date" id="fDate" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                  <label>1. Passenger Name *</label>
+                  <input type="text" id="fPassenger" class="form-control" required placeholder="Full Name">
+                </div>
+                <div class="form-group">
+                  <label>Mobile Number *</label>
+                  <input type="text" id="fMobile" class="form-control" required placeholder="03001234567">
+                </div>
+                <div class="form-group">
+                  <label>2. PNR or Ticket Number *</label>
+                  <input type="text" id="fPnr" class="form-control" required placeholder="PNR / Ticket #">
+                </div>
+                <div class="form-group">
+                  <label>3. Travel Date *</label>
+                  <input type="date" id="fTravelDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label>4. One Way / Return *</label>
+                  <select id="fTripType" class="form-control" onchange="toggleReturnDate()">
+                    <option value="One Way">One Way</option>
+                    <option value="Return">Return</option>
+                  </select>
+                </div>
+                <div class="form-group" id="returnDateGroup" style="display:none;">
+                  <label>Return Date *</label>
+                  <input type="date" id="fReturnDate" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label>Select Supplier (Auto Sheet Entry) *</label>
+                  <select id="fSupplier" class="form-control" required>
+                    <option value="Universal Travel">1. Universal Travel</option>
+                    <option value="Fursan Asia Travel">2. Fursan Asia Travel</option>
+                    <option value="Al Hind Travel">3. Al Hind Travel</option>
+                    <option value="Riya Travel">4. Riya Travel</option>
+                    <option value="Citylink">5. Citylink</option>
+                    <option value="Other Suppliers">Other Suppliers</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>5. Net Amount *</label>
+                  <input type="number" id="fNet" class="form-control" required min="0" oninput="calcBookingMath()">
+                </div>
+                <div class="form-group">
+                  <label>6. Sale Amount *</label>
+                  <input type="number" id="fSale" class="form-control" required min="0" oninput="calcBookingMath()">
+                </div>
+                <div class="form-group">
+                  <label>Cash / Advance Received</label>
+                  <input type="number" id="fPaid" class="form-control" value="0" min="0" oninput="calcBookingMath()">
+                </div>
+                <div class="form-group">
+                  <label>7. Credit / Pending (Auto Plus)</label>
+                  <input type="text" id="fCredit" class="form-control" readonly value="0">
+                </div>
+                <div class="form-group">
+                  <label>Estimated Profit</label>
+                  <input type="text" id="fProfit" class="form-control" readonly value="0">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="btnSaveBooking" style="margin-top:12px;">
+                <i class="fa-solid fa-floppy-disk"></i> Save Booking & Add to Supplier Sheet
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 3. SEARCH & CREDIT RECOVERY TAB -->
+        <div id="tabSearch" class="tab-panel">
+          <div class="card">
+            <div class="card-title"><span>Search Booking (Mobile Number, Invoice ya PNR)</span></div>
+            <div style="display:flex; gap:10px; max-width:550px; margin-bottom:18px;">
+              <input type="text" id="searchInput" class="form-control" style="flex:1;" placeholder="Mobile Number, AHT01, ya PNR likhein...">
+              <button class="btn btn-primary" onclick="executeSearch()"><i class="fa-solid fa-search"></i> Search</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Passenger</th>
+                    <th>Mobile</th>
+                    <th>PNR</th>
+                    <th>Travel Date</th>
                     <th>Supplier</th>
                     <th>Sale</th>
-                    <th>Jama</th>
-                    <th>Pending</th>
-                    <th class="admin-only-col">Profit</th>
-                    <th>Status</th>
+                    <th>Paid</th>
+                    <th>Pending Credit</th>
                     <th>Action</th>
                   </tr>
                 </thead>
-                <tbody id="invoiceTableBody"></tbody>
+                <tbody id="searchResultsBody"></tbody>
               </table>
             </div>
           </div>
         </div>
 
-        <!-- CREATE INVOICE SECTION -->
-        <div id="newSection" class="card hidden">
-          <h3 style="margin-top:0; color:var(--primary);">Create New Travel Invoice</h3>
-          <div class="form-grid">
-            <div>
-              <label>Invoice No (Auto)</label>
-              <input type="text" id="invNo" readonly style="background:#f1f5f9; font-weight:bold;" />
+        <!-- 4. REFUND FORM TAB -->
+        <div id="tabRefund" class="tab-panel">
+          <div class="card">
+            <div class="card-title"><span>Ticket Refund Form (Auto Supplier Credit)</span></div>
+            <div style="display:flex; gap:10px; max-width:520px; margin-bottom:20px;">
+              <input type="text" id="refSearchQuery" class="form-control" style="flex:1;" placeholder="Refund ke liye Ticket / PNR ya Invoice search karein...">
+              <button class="btn btn-primary" onclick="searchForRefund()">Find Ticket</button>
             </div>
-            <div>
-              <label>Invoice Date (Auto)</label>
-              <input type="date" id="invDate" />
-            </div>
-            <div>
-              <label>Passenger / Customer Name</label>
-              <input type="text" id="custName" placeholder="Full Name" />
-            </div>
-            <div>
-              <label>Mobile Number</label>
-              <input type="text" id="mobNo" placeholder="03XXXXXXXXX" />
-            </div>
-            <div>
-              <label>PNR / Ticket Number</label>
-              <input type="text" id="pnrNo" placeholder="PNR or Ticket #" />
-            </div>
-            <div>
-              <label>Travel Date</label>
-              <input type="date" id="travelDate" />
-            </div>
-            <div>
-              <label>Trip Type</label>
-              <select id="tripType">
-                <option value="One Way">One Way</option>
-                <option value="Return">Return</option>
-              </select>
-            </div>
-            <div>
-              <label>Supplier (Separate Sheet)</label>
-              <select id="supSelect" onchange="toggleCustomSupplier('supSelect', 'customSupWrap')">
-                <option value="Universal Travel">Universal Travel</option>
-                <option value="Fursan">Fursan</option>
-                <option value="Asia Travel B2B">Asia Travel B2B</option>
-                <option value="Al Hind Travel B2B">Al Hind Travel B2B</option>
-                <option value="Riya Travel B2B">Riya Travel B2B</option>
-                <option value="Citylink B2B">Citylink B2B</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div id="customSupWrap" class="hidden">
-              <label>Other Supplier Name</label>
-              <input type="text" id="customSupName" placeholder="Enter supplier name" />
-            </div>
-            <div>
-              <label>Customer Payment Method</label>
-              <select id="payMethod">
-                <option value="Cash">Cash</option>
-                <option value="Bank Transfer">Bank Transfer</option>
-                <option value="JazzCash">JazzCash</option>
-                <option value="Easypaisa">Easypaisa</option>
-              </select>
-            </div>
-            <div>
-              <label>Payment Ref / Slip #</label>
-              <input type="text" id="payRef" placeholder="Optional bank/wallet ref" />
-            </div>
-            <div>
-              <label>Net Amount (Supplier Cost)</label>
-              <input type="number" id="netAmt" value="0" oninput="calcCredit()" />
-            </div>
-            <div>
-              <label>Paid to Supplier Now (Jama)</label>
-              <input type="number" id="supPaidAmt" value="0" />
-            </div>
-            <div>
-              <label>Sale Amount (Customer)</label>
-              <input type="number" id="saleAmt" value="0" oninput="calcCredit()" />
-            </div>
-            <div>
-              <label>Customer Jama / Paid Amount</label>
-              <input type="number" id="paidAmt" value="0" oninput="calcCredit()" />
-            </div>
-            <div>
-              <label>Customer Credit / Pending</label>
-              <input type="number" id="creditAmt" readonly style="background:#fee2e2; font-weight:bold; color:#991b1b;" value="0" />
-            </div>
+
+            <form id="refundForm" onsubmit="submitRefund(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Invoice No</label>
+                  <input type="text" id="rInvoice" class="form-control" readonly required>
+                </div>
+                <div class="form-group">
+                  <label>PNR / Ticket No</label>
+                  <input type="text" id="rPnr" class="form-control" readonly required>
+                </div>
+                <div class="form-group">
+                  <label>Passenger Name</label>
+                  <input type="text" id="rPassenger" class="form-control" readonly required>
+                </div>
+                <div class="form-group">
+                  <label>Mobile Number</label>
+                  <input type="text" id="rMobile" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Original Net Amount</label>
+                  <input type="number" id="rOrigNet" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Original Sale Amount</label>
+                  <input type="number" id="rOrigSale" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Refund Charges (Katauti) *</label>
+                  <input type="number" id="rCharges" class="form-control" required min="0" value="0" oninput="calcRefundMath()">
+                </div>
+                <div class="form-group">
+                  <label>Baqi Supplier Refund Amount (Auto Jama)</label>
+                  <input type="number" id="rSupplierCredit" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Select Supplier Sheet (Jahan Jama Hoga) *</label>
+                  <select id="rSupplier" class="form-control" required>
+                    <option value="Universal Travel">1. Universal Travel</option>
+                    <option value="Fursan Asia Travel">2. Fursan Asia Travel</option>
+                    <option value="Al Hind Travel">3. Al Hind Travel</option>
+                    <option value="Riya Travel">4. Riya Travel</option>
+                    <option value="Citylink">5. Citylink</option>
+                    <option value="Other Suppliers">Other Suppliers</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-success" style="margin-top:12px;">
+                <i class="fa-solid fa-check-circle"></i> Process Refund & Credit Supplier Sheet
+              </button>
+            </form>
           </div>
-          <button onclick="saveInvoice()" id="saveInvBtn" style="margin-top:10px;">Save & Generate Barcode Invoice</button>
         </div>
 
-        <!-- CUSTOMER LEDGER SECTION -->
-        <div id="ledgerSection" class="card hidden">
-          <h3 style="margin-top:0; color:var(--primary);">Customer Ledger / Statement</h3>
-          <div class="search-bar">
-            <input type="text" id="ledgerMobileInput" placeholder="Enter Customer Mobile Number (e.g. 03001234567)..." />
-            <button onclick="renderCustomerLedger()">Generate Statement</button>
-            <button onclick="printModal('ledgerSection')" class="btn-green">Print Statement</button>
-          </div>
-
-          <div id="ledgerResult" class="hidden">
-            <div>
-              <strong id="ledgerCustomerTitle" style="font-size:16px;"></strong>
-              <div id="ledgerMobileSub" style="font-size:13px; color:#64748b;"></div>
-            </div>
-
-            <div class="ledger-summary">
-              <div class="ledger-box"><small>Invoices</small><strong id="ledCount">0</strong></div>
-              <div class="ledger-box"><small>Total Sale</small><strong id="ledSale">0</strong></div>
-              <div class="ledger-box"><small>Total Jama</small><strong id="ledPaid" style="color:#15803d;">0</strong></div>
-              <div class="ledger-box"><small>Pending Balance</small><strong id="ledCredit" style="color:#b91c1c;">0</strong></div>
-            </div>
-
-            <div style="overflow-x:auto;">
+        <!-- 5. ADMIN SUPPLIER LEDGERS TAB -->
+        <div id="tabSuppliers" class="tab-panel">
+          <div class="card">
+            <div class="card-title"><span>Supplier-Wise Summary (Bookings vs Refunds)</span></div>
+            <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Inv #</th>
-                    <th>Date</th>
-                    <th>PNR / Ticket</th>
-                    <th>Travel</th>
-                    <th>Method / Ref</th>
-                    <th>Sale</th>
-                    <th>Jama</th>
-                    <th>Pending</th>
-                    <th>Status</th>
+                    <th>Supplier Sheet Name</th>
+                    <th>Total Ticket Net (+)</th>
+                    <th>Total Refund Credit (-)</th>
+                    <th>Net Payable Balance</th>
                   </tr>
                 </thead>
-                <tbody id="ledgerTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-          <p id="ledgerEmptyMsg" style="color:#64748b; font-size:13px;">Enter a mobile number above to view a customer's full booking and credit statement.</p>
-        </div>
-
-        <!-- SUPPLIER / AIRLINE B2B DEDICATED SHEETS SECTION -->
-        <div id="suppliersSection" class="hidden">
-          <div class="card">
-            <h3 style="margin-top:0; color:var(--primary);">Supplier Jama / Payment (Auto-Logs to Supplier's Own Sheet)</h3>
-            <div class="form-grid">
-              <div>
-                <label>Select Supplier Sheet</label>
-                <select id="paySupSelect" onchange="toggleCustomSupplier('paySupSelect', 'payCustomSupWrap')">
-                  <option value="Universal Travel">Universal Travel</option>
-                  <option value="Fursan">Fursan</option>
-                  <option value="Asia Travel B2B">Asia Travel B2B</option>
-                  <option value="Al Hind Travel B2B">Al Hind Travel B2B</option>
-                  <option value="Riya Travel B2B">Riya Travel B2B</option>
-                  <option value="Citylink B2B">Citylink B2B</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div id="payCustomSupWrap" class="hidden">
-                <label>Other Supplier Name</label>
-                <input type="text" id="payCustomSupName" placeholder="Enter supplier name" />
-              </div>
-              <div>
-                <label>Jama / Payment Amount</label>
-                <input type="number" id="paySupAmount" placeholder="Enter amount paid to supplier" />
-              </div>
-              <div>
-                <label>Payment Method</label>
-                <select id="paySupMethod">
-                  <option value="Bank Transfer">Bank Transfer</option>
-                  <option value="Cash">Cash</option>
-                  <option value="JazzCash">JazzCash</option>
-                  <option value="Easypaisa">Easypaisa</option>
-                </select>
-              </div>
-              <div>
-                <label>Reference / Slip #</label>
-                <input type="text" id="paySupRef" placeholder="Optional ref" />
-              </div>
-            </div>
-            <button onclick="submitSupplierPayment()" id="paySupBtn">Save Supplier Jama Payment</button>
-            <p id="supMsg" style="font-size:13px; margin:0;"></p>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-top:0; color:var(--primary);">All Suppliers Summary (Separate Google Sheet Per Supplier)</h3>
-            <div style="overflow-x:auto;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Supplier Name</th>
-                    <th>Google Sheet Tab</th>
-                    <th>Bookings</th>
-                    <th>Total Net Cost</th>
-                    <th>Total Jama Paid</th>
-                    <th>Balance Payable</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="suppliersTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="supplierDetailCard" class="card hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-              <div>
-                <h3 id="supDetailTitle" style="margin:0; color:var(--primary);">Supplier Ledger</h3>
-                <small id="supDetailTabName" style="color:#64748b;"></small>
-              </div>
-              <button class="btn-sm btn-green" onclick="printModal('supplierDetailCard')">Print Supplier Ledger</button>
-            </div>
-            <div style="overflow-x:auto;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Type</th>
-                    <th>Inv #</th>
-                    <th>Customer</th>
-                    <th>PNR / Ticket</th>
-                    <th>Net Debit</th>
-                    <th>Jama Credit</th>
-                    <th>Running Balance</th>
-                    <th>Method / Ref</th>
-                  </tr>
-                </thead>
-                <tbody id="supDetailTableBody"></tbody>
+                <tbody id="supplierSummaryBody"></tbody>
               </table>
             </div>
           </div>
         </div>
 
-        <!-- ADMIN USER MANAGEMENT SECTION -->
-        <div id="usersSection" class="hidden">
+        <!-- 6. ADMIN USER MANAGEMENT TAB -->
+        <div id="tabUsers" class="tab-panel">
           <div class="card">
-            <h3 style="margin-top:0; color:var(--primary);">Create New Agent / Admin Account</h3>
-            <div class="form-grid">
-              <div>
-                <label>Full Name</label>
-                <input type="text" id="newUserFullName" placeholder="e.g. Bilal Agent" />
+            <div class="card-title"><span>Naya Agent / User Account Banayein</span></div>
+            <form id="createUserForm" onsubmit="createNewUser(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="uFullName" class="form-control" required placeholder="Agent Name">
+                </div>
+                <div class="form-group">
+                  <label>Username *</label>
+                  <input type="text" id="uUsername" class="form-control" required placeholder="e.g. bilal">
+                </div>
+                <div class="form-group">
+                  <label>Password *</label>
+                  <input type="text" id="uPassword" class="form-control" required placeholder="Password">
+                </div>
+                <div class="form-group">
+                  <label>Mobile Number</label>
+                  <input type="text" id="uMobile" class="form-control" placeholder="0300...">
+                </div>
+                <div class="form-group">
+                  <label>Account Role *</label>
+                  <select id="uRole" class="form-control">
+                    <option value="User">User (Agent - Sirf Apna Data)</option>
+                    <option value="Admin">Admin (Full Access)</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <label>Username</label>
-                <input type="text" id="newUsername" placeholder="e.g. user3" />
-              </div>
-              <div>
-                <label>Password</label>
-                <input type="text" id="newUserPass" placeholder="Set password" />
-              </div>
-              <div>
-                <label>Role</label>
-                <select id="newUserRole">
-                  <option value="USER">USER (Agent)</option>
-                  <option value="ADMIN">ADMIN</option>
-                </select>
-              </div>
-            </div>
-            <button onclick="createUserAccount()" id="createUserBtn">Create User Account</button>
-            <p id="userFormMsg" style="font-size:13px; margin:0;"></p>
+              <button type="submit" class="btn btn-primary" style="margin-top:10px;">
+                <i class="fa-solid fa-user-plus"></i> Create User Account
+              </button>
+            </form>
           </div>
 
           <div class="card">
-            <h3 style="margin-top:0; color:var(--primary);">Existing User Accounts</h3>
-            <div style="overflow-x:auto;">
+            <div class="card-title"><span>All Users (Activate / Deactivate)</span></div>
+            <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Username</th>
+                    <th>User ID</th>
                     <th>Full Name</th>
+                    <th>Username</th>
                     <th>Password</th>
                     <th>Role</th>
                     <th>Status</th>
@@ -864,355 +591,25 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 1-DAY-BEFORE-FLIGHT BELL REMINDER MODAL -->
-  <div id="bellModal" class="modal hidden" onclick="backdropClose(event, 'bellModal')">
-    <div class="card" style="width:740px; max-width:96vw; margin:0;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-        <div>
-          <h3 style="margin:0; color:#b91c1c;">🔔 1 Day Before Flight — Pending Balance Reminders</h3>
-          <small id="bellModalSub" style="color:#64748b;">Passengers flying tomorrow who still have pending balance.</small>
-        </div>
-        <button class="btn-sm btn-red" onclick="closeBellModal()">Close</button>
-      </div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Inv #</th>
-              <th>Passenger</th>
-              <th>Mobile</th>
-              <th>PNR</th>
-              <th>Flight Date</th>
-              <th>Pending Balance</th>
-              <th>WhatsApp</th>
-            </tr>
-          </thead>
-          <tbody id="bellModalTableBody"></tbody>
-        </table>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- BARCODE RECEIPT MODAL -->
-  <div id="receiptModal" class="modal hidden" onclick="backdropClose(event, 'receiptModal')">
-    <div id="receiptCard" class="receipt">
-      <div class="no-print layout-switch">
-        <button id="layDefaultBtn" class="active" onclick="setReceiptLayout('')">Standard</button>
-        <button id="layThermalBtn" onclick="setReceiptLayout('thermal')">80mm Thermal</button>
-        <button id="layA4Btn" onclick="setReceiptLayout('a4')">A4 Letterhead</button>
-      </div>
-      <div class="a4-head">
-        <h2 style="margin:0; color:var(--primary);">AL HARBI TRAVEL</h2>
-        <p style="margin:2px 0 10px; font-size:12px; color:#64748b;">Official Booking Invoice</p>
-      </div>
-      <svg id="barcode"></svg>
-      <div id="receiptDetails" style="margin-top:12px; text-align:left;"></div>
-      <div class="no-print modal-actions">
-        <button onclick="sendOnWhatsApp()" class="btn-wa">Send on WhatsApp</button>
-        <button onclick="printModal('receiptModal')" class="btn-green">Print</button>
-        <button onclick="closeReceipt()" class="btn-red">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADMIN EDIT INVOICE MODAL -->
-  <div id="editModal" class="modal hidden" onclick="backdropClose(event, 'editModal')">
-    <div class="card" style="width:660px; max-width:96vw; margin:0;">
-      <h3 style="margin-top:0; color:var(--primary);">Edit Invoice <span id="editInvNoLabel"></span></h3>
-      <div class="form-grid">
-        <div>
-          <label>Invoice Date</label>
-          <input type="date" id="editInvDate" />
-        </div>
-        <div>
-          <label>Customer Name</label>
-          <input type="text" id="editCustName" />
-        </div>
-        <div>
-          <label>Mobile Number</label>
-          <input type="text" id="editMobNo" />
-        </div>
-        <div>
-          <label>PNR / Ticket Number</label>
-          <input type="text" id="editPnrNo" />
-        </div>
-        <div>
-          <label>Travel Date</label>
-          <input type="date" id="editTravelDate" />
-        </div>
-        <div>
-          <label>Trip Type</label>
-          <select id="editTripType">
-            <option value="One Way">One Way</option>
-            <option value="Return">Return</option>
-          </select>
-        </div>
-        <div>
-          <label>Supplier Sheet</label>
-          <select id="editSupSelect" onchange="toggleCustomSupplier('editSupSelect', 'editCustomSupWrap')">
-            <option value="Universal Travel">Universal Travel</option>
-            <option value="Fursan">Fursan</option>
-            <option value="Asia Travel B2B">Asia Travel B2B</option>
-            <option value="Al Hind Travel B2B">Al Hind Travel B2B</option>
-            <option value="Riya Travel B2B">Riya Travel B2B</option>
-            <option value="Citylink B2B">Citylink B2B</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div id="editCustomSupWrap" class="hidden">
-          <label>Other Supplier Name</label>
-          <input type="text" id="editCustomSupName" />
-        </div>
-        <div>
-          <label>Paid to Supplier</label>
-          <input type="number" id="editSupPaid" />
-        </div>
-        <div>
-          <label>Payment Method</label>
-          <select id="editPayMethod">
-            <option value="Cash">Cash</option>
-            <option value="Bank Transfer">Bank Transfer</option>
-            <option value="JazzCash">JazzCash</option>
-            <option value="Easypaisa">Easypaisa</option>
-          </select>
-        </div>
-        <div>
-          <label>Payment Ref</label>
-          <input type="text" id="editPayRef" />
-        </div>
-        <div>
-          <label>Net Amount</label>
-          <input type="number" id="editNetAmt" />
-        </div>
-        <div>
-          <label>Sale Amount</label>
-          <input type="number" id="editSaleAmt" />
-        </div>
-        <div>
-          <label>Jama / Paid Amount</label>
-          <input type="number" id="editPaidAmt" />
-        </div>
-      </div>
-      <div style="display:flex; gap:10px; margin-top:10px;">
-        <button onclick="saveEditedInvoice()" id="saveEditBtn">Save Changes</button>
-        <button onclick="closeEditModal()" class="btn-red">Cancel</button>
-      </div>
-    </div>
-  </div>
+<div class="toast" id="toastMsg"></div>
 
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbyjz9hIY4uHtCJcWDsl-WmmbIw7b0iGhGbI_tGkAD8bhxZtk2Xl_MlFXatpOnuhl053Rw/exec"; // <-- Yahan apna Web App URL paste karein
-  const PRESET_SUPPLIERS = [
-    "Universal Travel",
-    "Fursan",
-    "Asia Travel B2B",
-    "Al Hind Travel B2B",
-    "Riya Travel B2B",
-    "Citylink B2B",
-    "Other"
-  ];
-
-  const TAB_META = {
-    dash: { title: "Dashboard & Reports", sub: "Real-time bookings, credit recovery & supplier overview" },
-    new: { title: "Create New Invoice", sub: "Generate barcode ticket invoice & auto-post to supplier sheet" },
-    ledger: { title: "Customer Ledger", sub: "Search passenger mobile for complete credit & Jama statement" },
-    suppliers: { title: "Suppliers (B2B Sheets)", sub: "Individual Google Sheet ledgers & supplier Jama entries" },
-    users: { title: "Manage Users", sub: "Create agent accounts, reset passwords & control access" }
-  };
+  // APNA GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN
+  const API_URL = "https://script.google.com/macros/s/AKfycbwe_oM2G18GDBPNHb-2GRsULoNnLVl_HCHMzAffxIvoMpk-sfJA0Y5VoEnUqPp5kHoa/exec";
 
   let currentUser = null;
-  let allInvoices = [];
-  let filteredInvoices = [];
-  let activeReceiptInvoice = null;
-  let editingInvoiceNo = null;
-  let soundEnabled = true;
-  let knownSnapshot = null;
-  let newAlertCount = 0;
 
-  function toggleMobileSidebar(open) {
-    document.getElementById("appSidebar").classList.toggle("open", open);
-    document.getElementById("sidebarBackdrop").classList.toggle("open", open);
-  }
-
-  function toYmdLocal(dateObj) {
-    const y = dateObj.getFullYear();
-    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-    const d = String(dateObj.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
-  }
-
-  function getTomorrowYmd() {
-    const t = new Date();
-    t.setHours(0, 0, 0, 0);
-    t.setDate(t.getDate() + 1);
-    return toYmdLocal(t);
-  }
-
-  function getTomorrowPendingInvoices() {
-    const tomorrowStr = getTomorrowYmd();
-    return allInvoices.filter(inv => {
-      const pending = Number(inv.creditBalance) || 0;
-      return pending > 0 && String(inv.travelDate || "").trim() === tomorrowStr;
-    });
-  }
-
-  function updateBellIcon() {
-    const list = getTomorrowPendingInvoices();
-    const btn = document.getElementById("bellIconBtn");
-    const countEl = document.getElementById("bellCount");
-    countEl.innerText = list.length;
-    if (list.length > 0) {
-      btn.classList.add("has-due");
-    } else {
-      btn.classList.remove("has-due");
-    }
-  }
-
-  function openTomorrowFlightModal() {
-    toggleMobileSidebar(false);
-    const tomorrowStr = getTomorrowYmd();
-    const list = getTomorrowPendingInvoices();
-    document.getElementById("bellModalSub").innerText =
-      `Flight Date: ${tomorrowStr} (1 day before flight) — Pending balance customers: ${list.length}`;
-    const tbody = document.getElementById("bellModalTableBody");
-    tbody.innerHTML = "";
-
-    if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#64748b;">Koi customer nahi hai jiski flight kal ho aur balance baqi ho.</td></tr>`;
-    } else {
-      list.forEach(inv => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${inv.invoiceNo}</strong></td>
-          <td>${inv.customerName}</td>
-          <td>${inv.mobileNo}</td>
-          <td>${inv.pnr}</td>
-          <td><span class="badge urgent">${inv.travelDate}</span></td>
-          <td style="color:#b91c1c; font-weight:bold;">${Number(inv.creditBalance).toLocaleString()}</td>
-          <td><button class="btn-sm btn-wa" onclick='sendOneDayFlightReminder(${JSON.stringify(inv)})'>Send Reminder</button></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    document.getElementById("bellModal").classList.remove("hidden");
-  }
-
-  function closeBellModal() {
-    document.getElementById("bellModal").classList.add("hidden");
-  }
-
-  function sendOneDayFlightReminder(inv) {
-    const phone = formatWhatsAppPhone(inv.mobileNo);
-    const lines = [
-      "*AL HARBI TRAVEL - Flight Kal Hai (Balance Reminder)*",
-      "--------------------------------",
-      "Assalam-o-Alaikum *" + inv.customerName + "*,",
-      "Aapki flight kal (*" + inv.travelDate + "*) hai.",
-      "*Invoice No:* " + inv.invoiceNo,
-      "*PNR / Ticket:* " + inv.pnr,
-      "*Baqi Balance:* " + Number(inv.creditBalance || 0).toLocaleString(),
-      "Meherbani farma kar flight se pehle apna balance clear kar dein. Shukriya!"
-    ];
-    const text = encodeURIComponent(lines.join("\n"));
-    const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  function toggleCustomSupplier(selectId, wrapId) {
-    const val = document.getElementById(selectId).value;
-    document.getElementById(wrapId).classList.toggle("hidden", val !== "Other");
-  }
-
-  function resolveSupplierName(selectId, customInputId) {
-    const sel = document.getElementById(selectId).value;
-    if (sel === "Other") {
-      const custom = document.getElementById(customInputId).value.trim();
-      return custom || "Other";
-    }
-    return sel;
-  }
-
-  function setSupplierControl(selectId, customInputId, wrapId, supName) {
-    const clean = (supName || "Universal Travel").trim();
-    const sel = document.getElementById(selectId);
-    const hasOption = Array.from(sel.options).some(o => o.value === clean);
-    if (hasOption && clean !== "Other") {
-      sel.value = clean;
-      document.getElementById(customInputId).value = "";
-      document.getElementById(wrapId).classList.add("hidden");
-    } else {
-      sel.value = "Other";
-      document.getElementById(customInputId).value = clean;
-      document.getElementById(wrapId).classList.remove("hidden");
-    }
-  }
-
-  function toggleSound() {
-    soundEnabled = !soundEnabled;
-    document.getElementById("soundState").innerText = soundEnabled ? "ON" : "OFF";
-  }
-
-  function playAlertSound() {
-    if (!soundEnabled) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(740, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(1046, ctx.currentTime + 0.14);
-      gain.gain.setValueAtTime(0.12, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.25);
-    } catch (e) {}
-  }
-
-  function bumpAlertBadge(delta) {
-    newAlertCount += delta;
-    const badge = document.getElementById("alertBadge");
-    badge.innerText = newAlertCount + " New Update" + (newAlertCount > 1 ? "s" : "");
-    badge.classList.remove("hidden");
-    playAlertSound();
-  }
-
-  function clearAlertBadge() {
-    newAlertCount = 0;
-    document.getElementById("alertBadge").classList.add("hidden");
-  }
-
-  function buildSnapshot(list) {
-    const map = {};
-    list.forEach(inv => {
-      map[inv.invoiceNo] = `${inv.paidAmount}|${inv.saleAmount}|${inv.supplierPaid || 0}|${inv.updatedAt || inv.invoiceDate}`;
-    });
-    return map;
-  }
-
-  function detectChanges(list, isManualRefresh) {
-    const nextSnap = buildSnapshot(list);
-    if (!knownSnapshot) {
-      knownSnapshot = nextSnap;
-      return;
-    }
-    let changed = 0;
-    Object.keys(nextSnap).forEach(invNo => {
-      if (!knownSnapshot[invNo] || knownSnapshot[invNo] !== nextSnap[invNo]) {
-        changed++;
-      }
-    });
-    knownSnapshot = nextSnap;
-    if (changed > 0 && isManualRefresh) {
-      bumpAlertBadge(changed);
-    }
+  function showToast(msg) {
+    const t = document.getElementById("toastMsg");
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 3500);
   }
 
   async function apiCall(payload) {
@@ -1223,845 +620,338 @@
     return await res.json();
   }
 
-  async function login() {
+  async function loginUser() {
     const username = document.getElementById("loginUser").value.trim();
     const password = document.getElementById("loginPass").value.trim();
-    const btn = document.getElementById("loginBtn");
-    btn.innerText = "Checking...";
-    const res = await apiCall({ action: "login", username, password });
-    btn.innerText = "Sign In to Portal";
+    const msgEl = document.getElementById("loginMsg");
 
-    if (res.success) {
-      currentUser = res.user;
-      knownSnapshot = null;
-      newAlertCount = 0;
-      document.getElementById("loginPage").classList.add("hidden");
-      document.getElementById("appPage").classList.remove("hidden");
-      document.getElementById("welcomeUser").innerText = currentUser.fullName;
-      document.getElementById("roleBadge").innerText = currentUser.role;
+    if (!username || !password) {
+      msgEl.textContent = "Username aur Password darj karein.";
+      return;
+    }
+    msgEl.textContent = "Checking...";
 
-      if (currentUser.role === "ADMIN") {
-        document.getElementById("adminNavGroup").classList.remove("hidden");
-        document.getElementById("agentFilterWrap").classList.remove("hidden");
-        loadUsers();
+    try {
+      const res = await apiCall({ action: "login", username, password });
+      if (res.success) {
+        currentUser = res.user;
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("appContainer").style.display = "block";
+        document.getElementById("sideUserName").textContent = currentUser.fullName;
+        document.getElementById("sideUserRole").textContent = currentUser.role;
+
+        // Show Admin-only tabs if Admin
+        document.querySelectorAll(".admin-only").forEach(el => {
+          el.style.display = currentUser.role === "Admin" ? "flex" : "none";
+        });
+
+        loadDashboardData();
+        if (currentUser.role === "Admin") loadUsersList();
       } else {
-        document.getElementById("profitCard").classList.add("hidden");
-        document.getElementById("adminNavGroup").classList.add("hidden");
-        document.getElementById("agentFilterWrap").classList.add("hidden");
-        document.querySelectorAll(".admin-only-col").forEach(el => el.classList.add("hidden"));
+        msgEl.textContent = res.message;
       }
-
-      setTodayDate();
-      loadDashboard(false);
-    } else {
-      document.getElementById("loginMsg").innerText = res.message;
+    } catch (e) {
+      msgEl.textContent = "Server connection error. API URL check karein.";
     }
   }
 
   function logout() {
     currentUser = null;
-    location.reload();
+    document.getElementById("appContainer").style.display = "none";
+    document.getElementById("loginScreen").style.display = "flex";
+    document.getElementById("loginPass").value = "";
   }
 
-  function setTodayDate() {
-    const today = toYmdLocal(new Date());
-    document.getElementById("invDate").value = today;
+  function switchTab(tabId, title, btn) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+    document.getElementById("topPageTitle").textContent = title;
+    document.getElementById("sidebar").classList.remove("open");
   }
 
-  function switchTab(tab) {
-    toggleMobileSidebar(false);
-    document.getElementById("dashSection").classList.toggle("hidden", tab !== "dash");
-    document.getElementById("newSection").classList.toggle("hidden", tab !== "new");
-    document.getElementById("ledgerSection").classList.toggle("hidden", tab !== "ledger");
-    document.getElementById("suppliersSection").classList.toggle("hidden", tab !== "suppliers");
-    document.getElementById("usersSection").classList.toggle("hidden", tab !== "users");
-
-    document.getElementById("tabDashBtn").classList.toggle("active", tab === "dash");
-    document.getElementById("tabNewBtn").classList.toggle("active", tab === "new");
-    document.getElementById("tabLedgerBtn").classList.toggle("active", tab === "ledger");
-    document.getElementById("tabSuppliersBtn").classList.toggle("active", tab === "suppliers");
-    document.getElementById("tabUsersBtn").classList.toggle("active", tab === "users");
-
-    if (TAB_META[tab]) {
-      document.getElementById("currentPageTitle").innerText = TAB_META[tab].title;
-      document.getElementById("currentPageSub").innerText = TAB_META[tab].sub;
-    }
-
-    if (tab === "users" && currentUser.role === "ADMIN") loadUsers();
-    if (tab === "suppliers" && currentUser.role === "ADMIN") renderSuppliersTab();
-  }
-
-  function calcCredit() {
-    const sale = Number(document.getElementById("saleAmt").value) || 0;
-    const paid = Number(document.getElementById("paidAmt").value) || 0;
-    document.getElementById("creditAmt").value = sale - paid;
-  }
-
-  async function loadDashboard(isManualRefresh = false) {
-    toggleMobileSidebar(false);
+  async function loadDashboardData() {
+    if (!currentUser) return;
     const res = await apiCall({
       action: "getDashboard",
-      username: currentUser.username,
-      role: currentUser.role
-    });
-    if (res.success) {
-      allInvoices = res.invoices;
-      document.getElementById("invNo").value = res.nextInvoiceNo;
-      detectChanges(allInvoices, isManualRefresh);
-      updateBellIcon();
-      populateFilterDropdowns();
-      renderPreFlightAlerts();
-      applyAllFilters();
-      if (currentUser.role === "ADMIN" && !document.getElementById("suppliersSection").classList.contains("hidden")) {
-        renderSuppliersTab();
-      }
-    }
-  }
-
-  function populateFilterDropdowns() {
-    const agentSel = document.getElementById("filterAgent");
-    const curAgent = agentSel.value || "ALL";
-    const agents = [...new Set(allInvoices.map(i => i.createdBy).filter(Boolean))].sort();
-    agentSel.innerHTML = `<option value="ALL">All Agents</option>` + agents.map(a => `<option value="${a}">${a}</option>`).join("");
-    if (agents.includes(curAgent)) agentSel.value = curAgent;
-
-    const supSel = document.getElementById("filterSupplier");
-    const curSup = supSel.value || "ALL";
-    const sups = [...new Set([...PRESET_SUPPLIERS.filter(s => s !== "Other"), ...allInvoices.map(i => i.supplierName).filter(Boolean)])];
-    supSel.innerHTML = `<option value="ALL">All Suppliers</option>` + sups.map(s => `<option value="${s}">${s}</option>`).join("");
-    if (sups.includes(curSup)) supSel.value = curSup;
-  }
-
-  function renderPreFlightAlerts() {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const limit = new Date(today);
-    limit.setDate(limit.getDate() + 5);
-
-    const upcomingPending = allInvoices.filter(inv => {
-      if ((Number(inv.creditBalance) || 0) <= 0 || !inv.travelDate) return false;
-      const tDate = new Date(inv.travelDate + "T00:00:00");
-      if (isNaN(tDate.getTime())) return false;
-      return tDate >= today && tDate <= limit;
+      role: currentUser.role,
+      username: currentUser.username
     });
 
-    const box = document.getElementById("preFlightAlertBox");
-    const tbody = document.getElementById("preFlightTableBody");
-    document.getElementById("preFlightCountBadge").innerText = upcomingPending.length + " Upcoming";
+    if (!res.success) return;
 
-    if (upcomingPending.length === 0) {
-      box.classList.add("hidden");
-      return;
-    }
+    // Auto Invoice & Auto Date setup
+    document.getElementById("fInvoice").value = res.nextInvoice;
+    document.getElementById("fDate").value = res.todayDate;
 
-    box.classList.remove("hidden");
-    tbody.innerHTML = "";
-    upcomingPending.forEach(inv => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${inv.invoiceNo}</strong></td>
-        <td>${inv.customerName}</td>
-        <td>${inv.mobileNo}</td>
-        <td><span class="badge urgent">${inv.travelDate}</span></td>
-        <td style="color:#b91c1c; font-weight:bold;">${Number(inv.creditBalance).toLocaleString()}</td>
-        <td><button class="btn-sm btn-wa" onclick='sendPreFlightReminder(${JSON.stringify(inv)})'>Send Reminder</button></td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
+    // KPIs
+    document.getElementById("kpiPending").textContent = Number(res.stats.totalPending).toLocaleString();
+    document.getElementById("kpiDailySale").textContent = Number(res.stats.dailySale).toLocaleString();
+    document.getElementById("kpiDailyProfit").textContent = Number(res.stats.dailyProfit).toLocaleString();
+    document.getElementById("kpiTotalBookings").textContent = res.stats.totalBookings;
+    document.getElementById("kpiScopeNote").textContent = currentUser.role === "Admin"
+      ? "Tamam users ka combined pending"
+      : "Sirf aapka pending credit";
 
-  function sendPreFlightReminder(inv) {
-    const phone = formatWhatsAppPhone(inv.mobileNo);
-    const lines = [
-      "*AL HARBI TRAVEL - Pre-Flight Balance Reminder*",
-      "--------------------------------",
-      "Assalam-o-Alaikum *" + inv.customerName + "*,",
-      "Your travel date is approaching (*" + inv.travelDate + "*).",
-      "*Invoice No:* " + inv.invoiceNo,
-      "*PNR / Ticket:* " + inv.pnr,
-      "*Pending Balance:* " + Number(inv.creditBalance || 0).toLocaleString(),
-      "Please clear the remaining balance before departure. Thank you!"
-    ];
-    const text = encodeURIComponent(lines.join("\n"));
-    const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  function applyMonthPreset() {
-    const preset = document.getElementById("filterMonthPreset").value;
-    if (preset === "THIS_MONTH") {
-      const now = new Date();
-      const firstDay = toYmdLocal(new Date(now.getFullYear(), now.getMonth(), 1));
-      const lastDay = toYmdLocal(new Date(now.getFullYear(), now.getMonth() + 1, 0));
-      document.getElementById("filterFromDate").value = firstDay;
-      document.getElementById("filterToDate").value = lastDay;
-    } else if (preset === "ALL") {
-      document.getElementById("filterFromDate").value = "";
-      document.getElementById("filterToDate").value = "";
-    }
-    applyAllFilters();
-  }
-
-  function resetFilters() {
-    document.getElementById("filterFromDate").value = "";
-    document.getElementById("filterToDate").value = "";
-    document.getElementById("filterAgent").value = "ALL";
-    document.getElementById("filterSupplier").value = "ALL";
-    document.getElementById("filterMonthPreset").value = "ALL";
-    document.getElementById("searchInput").value = "";
-    applyAllFilters();
-  }
-
-  function applyAllFilters() {
-    const q = document.getElementById("searchInput").value.toLowerCase().trim();
-    const fromD = document.getElementById("filterFromDate").value;
-    const toD = document.getElementById("filterToDate").value;
-    const agent = currentUser && currentUser.role === "ADMIN" ? document.getElementById("filterAgent").value : "ALL";
-    const supFilter = document.getElementById("filterSupplier").value;
-    const preset = document.getElementById("filterMonthPreset").value;
-
-    filteredInvoices = allInvoices.filter(inv => {
-      if (q) {
-        const hit =
-          inv.invoiceNo.toLowerCase().includes(q) ||
-          inv.mobileNo.toLowerCase().includes(q) ||
-          inv.customerName.toLowerCase().includes(q) ||
-          (inv.supplierName || "").toLowerCase().includes(q);
-        if (!hit) return false;
-      }
-      if (fromD && inv.invoiceDate && inv.invoiceDate < fromD) return false;
-      if (toD && inv.invoiceDate && inv.invoiceDate > toD) return false;
-      if (agent !== "ALL" && inv.createdBy !== agent) return false;
-      if (supFilter !== "ALL" && (inv.supplierName || "") !== supFilter) return false;
-      if (preset === "PENDING_ONLY" && (Number(inv.creditBalance) || 0) <= 0) return false;
-      return true;
-    });
-
-    updateKPIs(filteredInvoices);
-    renderTable(filteredInvoices);
-  }
-
-  function exportFilteredCsv() {
-    if (!filteredInvoices.length) {
-      alert("No rows to export.");
-      return;
-    }
-    const headers = [
-      "Invoice_No", "Invoice_Date", "Agent", "Customer_Name", "Mobile_No",
-      "PNR_Ticket", "Travel_Date", "Trip_Type", "Supplier", "Net_Amount",
-      "Supplier_Paid", "Sale_Amount", "Paid_Amount", "Credit_Balance", "Profit", "Status"
-    ];
-    const escapeCsv = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
-    const lines = [headers.join(",")];
-    filteredInvoices.forEach(inv => {
-      lines.push([
-        inv.invoiceNo, inv.invoiceDate, inv.createdBy, inv.customerName, inv.mobileNo,
-        inv.pnr, inv.travelDate, inv.tripType, inv.supplierName || "", inv.netAmount,
-        inv.supplierPaid || 0, inv.saleAmount, inv.paidAmount, inv.creditBalance, inv.profit,
-        inv.creditBalance <= 0 ? "PAID" : "PENDING"
-      ].map(escapeCsv).join(","));
-    });
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `AL_HARBI_Report_${toYmdLocal(new Date())}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function updateKPIs(list) {
-    let sale = 0, paid = 0, pending = 0, profit = 0;
-    list.forEach(inv => {
-      sale += Number(inv.saleAmount) || 0;
-      paid += Number(inv.paidAmount) || 0;
-      pending += Number(inv.creditBalance) || 0;
-      profit += Number(inv.profit) || 0;
-    });
-    document.getElementById("kpiTotalInv").innerText = list.length;
-    document.getElementById("kpiSale").innerText = sale.toLocaleString();
-    document.getElementById("kpiPaid").innerText = paid.toLocaleString();
-    document.getElementById("kpiPending").innerText = pending.toLocaleString();
-    document.getElementById("kpiProfit").innerText = profit.toLocaleString();
-  }
-
-  function renderTable(list) {
-    const tbody = document.getElementById("invoiceTableBody");
-    tbody.innerHTML = "";
-    const isAdmin = currentUser && currentUser.role === "ADMIN";
-
-    list.forEach(inv => {
-      const statusClass = inv.creditBalance <= 0 ? "paid" : "pending";
-      const statusText = inv.creditBalance <= 0 ? "PAID" : "PENDING";
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${inv.invoiceNo}</strong></td>
-        <td>${inv.invoiceDate}</td>
-        <td>${inv.createdBy}</td>
-        <td>${inv.customerName}</td>
-        <td><a href="javascript:void(0)" onclick="openCustomerLedgerFor('${inv.mobileNo}')">${inv.mobileNo}</a></td>
-        <td>${inv.pnr} (${inv.tripType})</td>
-        <td>${inv.travelDate}</td>
-        <td><strong>${inv.supplierName || "-"}</strong></td>
-        <td>${Number(inv.saleAmount).toLocaleString()}</td>
-        <td>${Number(inv.paidAmount).toLocaleString()}</td>
-        <td style="color:#b91c1c; font-weight:bold;">${Number(inv.creditBalance).toLocaleString()}</td>
-        ${isAdmin ? `<td style="color:#6d28d9; font-weight:600;">${Number(inv.profit).toLocaleString()}</td>` : ""}
-        <td><span class="badge ${statusClass}">${statusText}</span></td>
-        <td>
-          <button class="btn-sm" onclick='viewBarcode(${JSON.stringify(inv)})'>Barcode</button>
-          ${inv.creditBalance > 0 ? `<button class="btn-sm btn-green" onclick="addJama('${inv.invoiceNo}')">+Jama</button>` : ""}
-          ${isAdmin ? `<button class="btn-sm btn-amber" onclick='openEditInvoice(${JSON.stringify(inv)})'>Edit</button>` : ""}
-          ${isAdmin ? `<button class="btn-sm btn-red" onclick="deleteInvoiceItem('${inv.invoiceNo}')">Del</button>` : ""}
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  function handleSearchInput(e) {
-    applyAllFilters();
-    if (e.key === "Enter") {
-      openMatchedBarcode();
-    }
-  }
-
-  function openMatchedBarcode() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    if (!q) return;
-    const exact = allInvoices.find(inv => inv.invoiceNo.toLowerCase() === q);
-    const partial = exact || allInvoices.find(inv => inv.invoiceNo.toLowerCase().includes(q));
-    if (partial) {
-      viewBarcode(partial);
+    // Bell Icon Reminders (2 Days Before Flight)
+    const reminders = res.reminders || [];
+    document.getElementById("bellCount").textContent = reminders.length;
+    const bellList = document.getElementById("bellList");
+    if (reminders.length === 0) {
+      bellList.innerHTML = `<div class="bell-item" style="color:var(--text-muted);">Agle 2 din mein koi flight nahi hai.</div>`;
     } else {
-      alert("No invoice found matching: " + q);
+      bellList.innerHTML = reminders.map(r => `
+        <div class="bell-item">
+          <span class="bell-tag">${r.daysLeft === 0 ? "AAJ FLIGHT HAI" : r.daysLeft + " Din Baqi"}</span><br>
+          <strong>${r.passenger}</strong> (${r.invoice})<br>
+          PNR: ${r.pnr} | Mobile: ${r.mobile}<br>
+          Travel Date: <strong>${r.travelDate}</strong> | Agent: ${r.agent}
+        </div>
+      `).join("");
+    }
+
+    // Bookings Table
+    const tbody = document.getElementById("dashboardTableBody");
+    tbody.innerHTML = res.bookings.map(b => `
+      <tr>
+        <td><strong>${b.invoice}</strong></td>
+        <td>${b.bookingDate}</td>
+        <td>${b.agent}</td>
+        <td>${b.passenger}</td>
+        <td>${b.mobile}</td>
+        <td>${b.pnr}</td>
+        <td>${b.travelDate}</td>
+        <td>${b.tripType}${b.returnDate ? " (" + b.returnDate + ")" : ""}</td>
+        <td>${b.supplier}</td>
+        <td>${Number(b.net).toLocaleString()}</td>
+        <td>${Number(b.sale).toLocaleString()}</td>
+        <td style="color:var(--success); font-weight:600;">${Number(b.profit).toLocaleString()}</td>
+        <td style="color:var(--danger); font-weight:600;">${Number(b.pending).toLocaleString()}</td>
+        <td><span class="badge ${b.pending > 0 ? 'badge-pending' : 'badge-paid'}">${b.pending > 0 ? 'Pending' : 'Paid'}</span></td>
+      </tr>
+    `).join("");
+
+    // Supplier Summary Table (Admin)
+    if (currentUser.role === "Admin" && res.supplierSummary) {
+      document.getElementById("supplierSummaryBody").innerHTML = res.supplierSummary.map(s => `
+        <tr>
+          <td><strong>${s.supplier}</strong></td>
+          <td>${Number(s.totalNet).toLocaleString()}</td>
+          <td style="color:var(--success);">-${Number(s.totalRefund).toLocaleString()}</td>
+          <td style="font-weight:700;">${Number(s.balance).toLocaleString()}</td>
+        </tr>
+      `).join("");
     }
   }
 
-  async function saveInvoice() {
-    const btn = document.getElementById("saveInvBtn");
-    btn.innerText = "Saving...";
+  function toggleReturnDate() {
+    const trip = document.getElementById("fTripType").value;
+    const grp = document.getElementById("returnDateGroup");
+    const retInput = document.getElementById("fReturnDate");
+    if (trip === "Return") {
+      grp.style.display = "flex";
+      retInput.required = true;
+    } else {
+      grp.style.display = "none";
+      retInput.required = false;
+      retInput.value = "";
+    }
+  }
+
+  function calcBookingMath() {
+    const net = Number(document.getElementById("fNet").value) || 0;
+    const sale = Number(document.getElementById("fSale").value) || 0;
+    const paid = Number(document.getElementById("fPaid").value) || 0;
+    document.getElementById("fCredit").value = Math.max(0, sale - paid);
+    document.getElementById("fProfit").value = sale - net;
+  }
+
+  async function submitBooking(e) {
+    e.preventDefault();
+    const btn = document.getElementById("btnSaveBooking");
     btn.disabled = true;
 
-    const chosenSupplier = resolveSupplierName("supSelect", "customSupName");
     const payload = {
-      action: "createInvoice",
-      invoiceDate: document.getElementById("invDate").value,
-      createdBy: currentUser.username,
-      customerName: document.getElementById("custName").value.trim(),
-      mobileNo: document.getElementById("mobNo").value.trim(),
-      pnr: document.getElementById("pnrNo").value.trim(),
-      travelDate: document.getElementById("travelDate").value,
-      tripType: document.getElementById("tripType").value,
-      supplierName: chosenSupplier,
-      supplierPaid: Number(document.getElementById("supPaidAmt").value) || 0,
-      paymentMethod: document.getElementById("payMethod").value,
-      paymentRef: document.getElementById("payRef").value.trim(),
-      netAmount: document.getElementById("netAmt").value,
-      saleAmount: document.getElementById("saleAmt").value,
-      paidAmount: document.getElementById("paidAmt").value
+      action: "addBooking",
+      username: currentUser.username,
+      bookingDate: document.getElementById("fDate").value,
+      passengerName: document.getElementById("fPassenger").value.trim(),
+      mobileNumber: document.getElementById("fMobile").value.trim(),
+      pnrNumber: document.getElementById("fPnr").value.trim(),
+      travelDate: document.getElementById("fTravelDate").value,
+      tripType: document.getElementById("fTripType").value,
+      returnDate: document.getElementById("fReturnDate").value,
+      supplier: document.getElementById("fSupplier").value,
+      netAmount: document.getElementById("fNet").value,
+      saleAmount: document.getElementById("fSale").value,
+      paidAmount: document.getElementById("fPaid").value
     };
 
     const res = await apiCall(payload);
-    btn.innerText = "Save & Generate Barcode Invoice";
     btn.disabled = false;
-
+    showToast(res.message);
     if (res.success) {
-      payload.invoiceNo = res.invoiceNo;
-      payload.saleAmount = Number(payload.saleAmount);
-      payload.paidAmount = Number(payload.paidAmount);
-      payload.creditBalance = payload.saleAmount - payload.paidAmount;
-      playAlertSound();
-      viewBarcode(payload);
-      switchTab("dash");
-      loadDashboard(false);
+      document.getElementById("bookingForm").reset();
+      toggleReturnDate();
+      loadDashboardData();
     }
   }
 
-  async function addJama(invoiceNo) {
-    const amt = prompt("Enter Jama (Received) Amount for " + invoiceNo + ":");
+  async function executeSearch() {
+    const query = document.getElementById("searchInput").value.trim();
+    if (!query) return;
+    const res = await apiCall({
+      action: "searchBooking",
+      role: currentUser.role,
+      username: currentUser.username,
+      query
+    });
+
+    const tbody = document.getElementById("searchResultsBody");
+    if (!res.results || res.results.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-muted);">Koi record nahi mila.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = res.results.map(r => `
+      <tr>
+        <td><strong>${r.invoice}</strong></td>
+        <td>${r.passenger}</td>
+        <td>${r.mobile}</td>
+        <td>${r.pnr}</td>
+        <td>${r.travelDate}</td>
+        <td>${r.supplier}</td>
+        <td>${Number(r.sale).toLocaleString()}</td>
+        <td>${Number(r.paid).toLocaleString()}</td>
+        <td style="color:var(--danger); font-weight:700;">${Number(r.pending).toLocaleString()}</td>
+        <td>
+          ${r.pending > 0 ? `<button class="btn btn-success btn-sm" onclick="receivePayment('${r.invoice}', ${r.pending})">+ Receive</button>` : `<span class="badge badge-paid">Cleared</span>`}
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  async function receivePayment(invoice, maxPending) {
+    const amt = prompt(`Invoice ${invoice} ka kitna amount receive hua? (Pending: ${maxPending})`);
     if (!amt || isNaN(amt) || Number(amt) <= 0) return;
-    const method = prompt("Payment Method (Cash / Bank Transfer / JazzCash / Easypaisa):", "Cash") || "Cash";
-    const ref = prompt("Reference / Slip No (optional):", "") || "";
-    await apiCall({
-      action: "updatePayment",
-      invoiceNo,
-      addPaid: Number(amt),
-      paymentMethod: method.trim(),
-      paymentRef: ref.trim()
-    });
-    playAlertSound();
-    loadDashboard(false);
+    const res = await apiCall({ action: "updatePayment", invoice, addAmount: Number(amt) });
+    showToast(res.message);
+    executeSearch();
+    loadDashboardData();
   }
 
-  function renderSuppliersTab() {
-    const map = {};
-    PRESET_SUPPLIERS.filter(s => s !== "Other").forEach(name => {
-      map[name] = { name, count: 0, net: 0, paid: 0 };
+  // REFUND SEARCH & AUTO-FILL
+  async function searchForRefund() {
+    const query = document.getElementById("refSearchQuery").value.trim();
+    if (!query) return;
+    const res = await apiCall({
+      action: "searchBooking",
+      role: currentUser.role,
+      username: currentUser.username,
+      query
     });
 
-    allInvoices.forEach(inv => {
-      const name = (inv.supplierName || "Universal Travel").trim() || "Universal Travel";
-      if (!map[name]) {
-        map[name] = { name, count: 0, net: 0, paid: 0 };
-      }
-      map[name].count += 1;
-      map[name].net += Number(inv.netAmount) || 0;
-      map[name].paid += Number(inv.supplierPaid) || 0;
-    });
-
-    const list = Object.values(map);
-    const tbody = document.getElementById("suppliersTableBody");
-    tbody.innerHTML = "";
-    list.forEach(s => {
-      const due = Math.max(0, s.net - s.paid);
-      const tabName = "SUP_" + s.name;
-      const escaped = s.name.replace(/'/g, "\\'");
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${s.name}</strong></td>
-        <td><span class="badge" style="background:#e0e7ff; color:#1e3a8a;">${tabName}</span></td>
-        <td>${s.count}</td>
-        <td>${s.net.toLocaleString()}</td>
-        <td style="color:#15803d;">${s.paid.toLocaleString()}</td>
-        <td style="color:#b91c1c; font-weight:bold;">${due.toLocaleString()}</td>
-        <td>
-          <button class="btn-sm btn-slate" onclick="openSupplierLedger('${escaped}')">View Sheet</button>
-          ${due > 0 ? `<button class="btn-sm btn-green" onclick="quickSelectSupplier('${escaped}', ${due})">+Jama</button>` : `<span class="badge paid">CLEARED</span>`}
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
+    if (!res.results || res.results.length === 0) {
+      showToast("Ticket ya PNR nahi mila!");
+      return;
+    }
+    const item = res.results[0];
+    document.getElementById("rInvoice").value = item.invoice;
+    document.getElementById("rPnr").value = item.pnr;
+    document.getElementById("rPassenger").value = item.passenger;
+    document.getElementById("rMobile").value = item.mobile;
+    document.getElementById("rOrigNet").value = item.net;
+    document.getElementById("rOrigSale").value = item.sale;
+    document.getElementById("rSupplier").value = item.supplier;
+    calcRefundMath();
+    showToast("Ticket details load ho gayin!");
   }
 
-  function quickSelectSupplier(name, due) {
-    setSupplierControl("paySupSelect", "payCustomSupName", "payCustomSupWrap", name);
-    document.getElementById("paySupAmount").value = due;
-    document.getElementById("paySupAmount").focus();
+  function calcRefundMath() {
+    const origNet = Number(document.getElementById("rOrigNet").value) || 0;
+    const charges = Number(document.getElementById("rCharges").value) || 0;
+    document.getElementById("rSupplierCredit").value = Math.max(0, origNet - charges);
   }
 
-  async function submitSupplierPayment() {
-    const btn = document.getElementById("paySupBtn");
-    const msg = document.getElementById("supMsg");
-    const supplierName = resolveSupplierName("paySupSelect", "payCustomSupName");
-    const amountPaid = Number(document.getElementById("paySupAmount").value) || 0;
-    const paymentMethod = document.getElementById("paySupMethod").value;
-    const paymentRef = document.getElementById("paySupRef").value.trim();
-
-    if (!supplierName || amountPaid <= 0) {
-      msg.style.color = "#b91c1c";
-      msg.innerText = "Please select a supplier and enter a valid Jama amount.";
+  async function submitRefund(e) {
+    e.preventDefault();
+    const inv = document.getElementById("rInvoice").value;
+    if (!inv) {
+      showToast("Pehle Ticket / PNR search karein.");
       return;
     }
 
-    btn.innerText = "Saving...";
-    btn.disabled = true;
-    msg.innerText = "";
-
     const res = await apiCall({
-      action: "recordSupplierPayment",
-      adminUser: currentUser.username,
-      supplierName,
-      amountPaid,
-      paymentMethod,
-      paymentRef
+      action: "processRefund",
+      username: currentUser.username,
+      invoice: inv,
+      pnr: document.getElementById("rPnr").value,
+      passengerName: document.getElementById("rPassenger").value,
+      mobileNumber: document.getElementById("rMobile").value,
+      originalNet: document.getElementById("rOrigNet").value,
+      originalSale: document.getElementById("rOrigSale").value,
+      refundCharges: document.getElementById("rCharges").value,
+      supplier: document.getElementById("rSupplier").value
     });
 
-    btn.innerText = "Save Supplier Jama Payment";
-    btn.disabled = false;
-
+    showToast(res.message);
     if (res.success) {
-      msg.style.color = "#15803d";
-      msg.innerText = `Jama payment recorded in SUP_${supplierName} sheet!`;
-      document.getElementById("paySupAmount").value = "";
-      document.getElementById("paySupRef").value = "";
-      playAlertSound();
-      await loadDashboard(false);
-      renderSuppliersTab();
-      openSupplierLedger(supplierName);
-    } else {
-      msg.style.color = "#b91c1c";
-      msg.innerText = res.message || "Failed to record supplier payment.";
+      document.getElementById("refundForm").reset();
+      loadDashboardData();
     }
   }
 
-  async function openSupplierLedger(supplierName) {
-    const card = document.getElementById("supplierDetailCard");
-    const tbody = document.getElementById("supDetailTableBody");
-    card.classList.remove("hidden");
-    document.getElementById("supDetailTitle").innerText = supplierName + " — Ledger";
-    document.getElementById("supDetailTabName").innerText = "Loading sheet...";
-    tbody.innerHTML = `<tr><td colspan="9">Loading...</td></tr>`;
+  // ADMIN USER MANAGEMENT
+  async function loadUsersList() {
+    const res = await apiCall({ action: "getUsers", role: currentUser.role });
+    if (!res.success) return;
 
-    const res = await apiCall({
-      action: "getSupplierLedger",
-      adminUser: currentUser.username,
-      supplierName
-    });
-
-    if (!res.success) {
-      tbody.innerHTML = `<tr><td colspan="9" style="color:#b91c1c;">${res.message || "Unable to load supplier ledger."}</td></tr>`;
-      return;
-    }
-
-    document.getElementById("supDetailTabName").innerText = "Google Sheet Tab: " + res.sheetName;
-    tbody.innerHTML = "";
-
-    if (!res.entries || !res.entries.length) {
-      tbody.innerHTML = `<tr><td colspan="9">No entries in this sheet yet.</td></tr>`;
-      return;
-    }
-
-    res.entries.forEach(row => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${row.date}</td>
-        <td><strong>${row.type}</strong></td>
-        <td>${row.invoiceNo}</td>
-        <td>${row.customerName}</td>
-        <td>${row.pnr}</td>
-        <td>${Number(row.debit).toLocaleString()}</td>
-        <td style="color:#15803d; font-weight:600;">${Number(row.credit).toLocaleString()}</td>
-        <td style="color:#b91c1c; font-weight:bold;">${Number(row.balance).toLocaleString()}</td>
-        <td>${row.methodRef}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  function openEditInvoice(inv) {
-    editingInvoiceNo = inv.invoiceNo;
-    document.getElementById("editInvNoLabel").innerText = inv.invoiceNo;
-    document.getElementById("editInvDate").value = inv.invoiceDate;
-    document.getElementById("editCustName").value = inv.customerName;
-    document.getElementById("editMobNo").value = inv.mobileNo;
-    document.getElementById("editPnrNo").value = inv.pnr;
-    document.getElementById("editTravelDate").value = inv.travelDate;
-    document.getElementById("editTripType").value = inv.tripType || "One Way";
-    setSupplierControl("editSupSelect", "editCustomSupName", "editCustomSupWrap", inv.supplierName || "Universal Travel");
-    document.getElementById("editSupPaid").value = inv.supplierPaid || 0;
-    document.getElementById("editPayMethod").value = inv.paymentMethod || "Cash";
-    document.getElementById("editPayRef").value = inv.paymentRef || "";
-    document.getElementById("editNetAmt").value = inv.netAmount;
-    document.getElementById("editSaleAmt").value = inv.saleAmount;
-    document.getElementById("editPaidAmt").value = inv.paidAmount;
-    document.getElementById("editModal").classList.remove("hidden");
-  }
-
-  function closeEditModal() {
-    editingInvoiceNo = null;
-    document.getElementById("editModal").classList.add("hidden");
-  }
-
-  async function saveEditedInvoice() {
-    if (!editingInvoiceNo) return;
-    const btn = document.getElementById("saveEditBtn");
-    btn.innerText = "Saving...";
-    btn.disabled = true;
-
-    const chosenSupplier = resolveSupplierName("editSupSelect", "editCustomSupName");
-    const res = await apiCall({
-      action: "updateInvoice",
-      adminUser: currentUser.username,
-      invoiceNo: editingInvoiceNo,
-      invoiceDate: document.getElementById("editInvDate").value,
-      customerName: document.getElementById("editCustName").value.trim(),
-      mobileNo: document.getElementById("editMobNo").value.trim(),
-      pnr: document.getElementById("editPnrNo").value.trim(),
-      travelDate: document.getElementById("editTravelDate").value,
-      tripType: document.getElementById("editTripType").value,
-      supplierName: chosenSupplier,
-      supplierPaid: Number(document.getElementById("editSupPaid").value) || 0,
-      paymentMethod: document.getElementById("editPayMethod").value,
-      paymentRef: document.getElementById("editPayRef").value.trim(),
-      netAmount: document.getElementById("editNetAmt").value,
-      saleAmount: document.getElementById("editSaleAmt").value,
-      paidAmount: document.getElementById("editPaidAmt").value
-    });
-
-    btn.innerText = "Save Changes";
-    btn.disabled = false;
-
-    if (res.success) {
-      closeEditModal();
-      loadDashboard(false);
-    } else {
-      alert(res.message || "Failed to update invoice.");
-    }
-  }
-
-  async function deleteInvoiceItem(invoiceNo) {
-    if (!confirm("Delete invoice " + invoiceNo + " permanently?")) return;
-    const res = await apiCall({
-      action: "deleteInvoice",
-      adminUser: currentUser.username,
-      invoiceNo
-    });
-    if (res.success) {
-      loadDashboard(false);
-    } else {
-      alert(res.message || "Failed to delete invoice.");
-    }
-  }
-
-  function openCustomerLedgerFor(mobile) {
-    document.getElementById("ledgerMobileInput").value = mobile;
-    switchTab("ledger");
-    renderCustomerLedger();
-  }
-
-  function renderCustomerLedger() {
-    const raw = document.getElementById("ledgerMobileInput").value.trim();
-    const digitsQuery = raw.replace(/\D/g, "");
-    const matches = allInvoices.filter(inv => {
-      const mDigits = String(inv.mobileNo || "").replace(/\D/g, "");
-      return (digitsQuery && mDigits.includes(digitsQuery)) || (raw && String(inv.mobileNo || "").toLowerCase().includes(raw.toLowerCase()));
-    });
-
-    const resultBox = document.getElementById("ledgerResult");
-    const emptyMsg = document.getElementById("ledgerEmptyMsg");
-    if (!raw || matches.length === 0) {
-      resultBox.classList.add("hidden");
-      emptyMsg.innerText = "No invoices found for this mobile number.";
-      emptyMsg.classList.remove("hidden");
-      return;
-    }
-
-    emptyMsg.classList.add("hidden");
-    resultBox.classList.remove("hidden");
-
-    let sale = 0, paid = 0, credit = 0;
-    const tbody = document.getElementById("ledgerTableBody");
-    tbody.innerHTML = "";
-
-    matches.forEach(inv => {
-      sale += inv.saleAmount;
-      paid += inv.paidAmount;
-      credit += inv.creditBalance;
-      const statusClass = inv.creditBalance <= 0 ? "paid" : "pending";
-      const statusText = inv.creditBalance <= 0 ? "PAID" : "PENDING";
-      const methodStr = inv.paymentRef ? `${inv.paymentMethod || "Cash"} (${inv.paymentRef})` : (inv.paymentMethod || "Cash");
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${inv.invoiceNo}</strong></td>
-        <td>${inv.invoiceDate}</td>
-        <td>${inv.pnr} (${inv.tripType})</td>
-        <td>${inv.travelDate}</td>
-        <td>${methodStr}</td>
-        <td>${inv.saleAmount.toLocaleString()}</td>
-        <td>${inv.paidAmount.toLocaleString()}</td>
-        <td style="color:#b91c1c; font-weight:bold;">${inv.creditBalance.toLocaleString()}</td>
-        <td><span class="badge ${statusClass}">${statusText}</span></td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    document.getElementById("ledgerCustomerTitle").innerText = matches[0].customerName || "Customer Statement";
-    document.getElementById("ledgerMobileSub").innerText = "Mobile: " + matches[0].mobileNo;
-    document.getElementById("ledCount").innerText = matches.length;
-    document.getElementById("ledSale").innerText = sale.toLocaleString();
-    document.getElementById("ledPaid").innerText = paid.toLocaleString();
-    document.getElementById("ledCredit").innerText = credit.toLocaleString();
-  }
-
-  async function loadUsers() {
-    const res = await apiCall({
-      action: "getUsers",
-      adminUser: currentUser.username
-    });
-    if (res.success) {
-      renderUsersTable(res.users);
-    }
-  }
-
-  function renderUsersTable(users) {
-    const tbody = document.getElementById("usersTableBody");
-    tbody.innerHTML = "";
-    users.forEach(u => {
-      const isActive = u.status === "Active";
-      const badgeClass = isActive ? "paid" : "pending";
-      const nextStatus = isActive ? "Inactive" : "Active";
-      const actionBtnClass = isActive ? "btn-red" : "btn-green";
-      const actionLabel = isActive ? "Deactivate" : "Activate";
-      const isSelf = u.username === currentUser.username;
-
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${u.username}</strong></td>
-        <td>${u.fullName}</td>
+    document.getElementById("usersTableBody").innerHTML = res.users.map(u => `
+      <tr>
+        <td>${u.userId}</td>
+        <td><strong>${u.fullName}</strong></td>
+        <td>${u.username}</td>
         <td>${u.password}</td>
-        <td>${u.role}</td>
-        <td><span class="badge ${badgeClass}">${u.status}</span></td>
+        <td><span class="badge badge-role">${u.role}</span></td>
+        <td><span class="badge ${u.status === 'Active' ? 'badge-paid' : 'badge-pending'}">${u.status}</span></td>
         <td>
-          <button class="btn-sm btn-slate" onclick="resetPassword('${u.username}')">Reset Pass</button>
-          ${isSelf ? `<span style="font-size:12px; color:#64748b; margin-left:4px;">Current Admin</span>` : `<button class="btn-sm ${actionBtnClass}" onclick="toggleUser('${u.username}', '${nextStatus}')">${actionLabel}</button>`}
+          ${u.username.toLowerCase() !== 'admin' ? `
+            <button class="btn ${u.status === 'Active' ? 'btn-danger' : 'btn-success'} btn-sm" onclick="toggleUser('${u.userId}')">
+              ${u.status === 'Active' ? 'Deactivate' : 'Activate'}
+            </button>
+          ` : '<span style="color:var(--text-muted); font-size:12px;">Main Admin</span>'}
         </td>
-      `;
-      tbody.appendChild(tr);
-    });
+      </tr>
+    `).join("");
   }
 
-  async function resetPassword(targetUsername) {
-    const nextPass = prompt("Enter new password for " + targetUsername + ":");
-    if (!nextPass || !nextPass.trim()) return;
+  async function createNewUser(e) {
+    e.preventDefault();
     const res = await apiCall({
-      action: "resetUserPassword",
-      adminUser: currentUser.username,
-      targetUsername,
-      newPassword: nextPass.trim()
+      action: "saveUser",
+      role: currentUser.role,
+      fullName: document.getElementById("uFullName").value.trim(),
+      newUsername: document.getElementById("uUsername").value.trim(),
+      newPassword: document.getElementById("uPassword").value.trim(),
+      mobile: document.getElementById("uMobile").value.trim(),
+      userRole: document.getElementById("uRole").value
     });
+    showToast(res.message);
     if (res.success) {
-      loadUsers();
-    } else {
-      alert(res.message || "Could not reset password.");
+      document.getElementById("createUserForm").reset();
+      loadUsersList();
     }
   }
 
-  async function createUserAccount() {
-    const btn = document.getElementById("createUserBtn");
-    const msg = document.getElementById("userFormMsg");
-    const newFullName = document.getElementById("newUserFullName").value.trim();
-    const newUsername = document.getElementById("newUsername").value.trim();
-    const newPassword = document.getElementById("newUserPass").value.trim();
-    const newRole = document.getElementById("newUserRole").value;
-
-    if (!newFullName || !newUsername || !newPassword) {
-      msg.style.color = "#b91c1c";
-      msg.innerText = "Please fill in Full Name, Username, and Password.";
-      return;
-    }
-
-    btn.innerText = "Creating...";
-    btn.disabled = true;
-    msg.innerText = "";
-
-    const res = await apiCall({
-      action: "createUser",
-      adminUser: currentUser.username,
-      newFullName,
-      newUsername,
-      newPassword,
-      newRole
-    });
-
-    btn.innerText = "Create User Account";
-    btn.disabled = false;
-
-    if (res.success) {
-      msg.style.color = "#15803d";
-      msg.innerText = "User '" + newUsername + "' created successfully!";
-      document.getElementById("newUserFullName").value = "";
-      document.getElementById("newUsername").value = "";
-      document.getElementById("newUserPass").value = "";
-      loadUsers();
-    } else {
-      msg.style.color = "#b91c1c";
-      msg.innerText = res.message || "Failed to create user.";
-    }
-  }
-
-  async function toggleUser(targetUsername, newStatus) {
+  async function toggleUser(targetUserId) {
     const res = await apiCall({
       action: "toggleUserStatus",
-      adminUser: currentUser.username,
-      targetUsername,
-      newStatus
+      role: currentUser.role,
+      targetUserId
     });
-    if (res.success) {
-      loadUsers();
-    } else {
-      alert(res.message || "Could not update user status.");
-    }
-  }
-
-  function setReceiptLayout(mode) {
-    const card = document.getElementById("receiptCard");
-    card.classList.remove("thermal", "a4");
-    if (mode) card.classList.add(mode);
-    document.getElementById("layDefaultBtn").classList.toggle("active", mode === "");
-    document.getElementById("layThermalBtn").classList.toggle("active", mode === "thermal");
-    document.getElementById("layA4Btn").classList.toggle("active", mode === "a4");
-  }
-
-  function printModal(elId) {
-    const target = document.getElementById(elId);
-    target.classList.add("printing-modal");
-    window.print();
-    target.classList.remove("printing-modal");
-  }
-
-  function backdropClose(e, modalId) {
-    if (e.target.id === modalId) {
-      if (modalId === "receiptModal") closeReceipt();
-      if (modalId === "editModal") closeEditModal();
-      if (modalId === "bellModal") closeBellModal();
-    }
-  }
-
-  function formatWhatsAppPhone(rawPhone) {
-    let digits = String(rawPhone || "").replace(/\D/g, "");
-    if (!digits) return "";
-    if (digits.startsWith("00")) digits = digits.slice(2);
-    if (digits.startsWith("0") && digits.length === 11) {
-      digits = "92" + digits.slice(1);
-    }
-    return digits;
-  }
-
-  function sendOnWhatsApp() {
-    if (!activeReceiptInvoice) return;
-    const inv = activeReceiptInvoice;
-    const phone = formatWhatsAppPhone(inv.mobileNo);
-    const statusText = inv.creditBalance <= 0 ? "PAID" : "PENDING";
-
-    const lines = [
-      "*AL HARBI TRAVEL - Booking Invoice*",
-      "--------------------------------",
-      "*Invoice No:* " + inv.invoiceNo,
-      "*Date:* " + inv.invoiceDate,
-      "*Passenger:* " + inv.customerName,
-      "*PNR / Ticket:* " + inv.pnr,
-      "*Trip Type:* " + inv.tripType,
-      "*Travel Date:* " + (inv.travelDate || "-"),
-      "*Payment:* " + (inv.paymentMethod || "Cash") + (inv.paymentRef ? " (" + inv.paymentRef + ")" : ""),
-      "--------------------------------",
-      "*Total Amount:* " + Number(inv.saleAmount || 0).toLocaleString(),
-      "*Jama (Paid):* " + Number(inv.paidAmount || 0).toLocaleString(),
-      "*Pending Credit:* " + Number(inv.creditBalance || 0).toLocaleString(),
-      "*Status:* " + statusText
-    ];
-
-    const text = encodeURIComponent(lines.join("\n"));
-    const url = phone
-      ? `https://wa.me/${phone}?text=${text}`
-      : `https://wa.me/?text=${text}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  function viewBarcode(inv) {
-    activeReceiptInvoice = inv;
-    document.getElementById("receiptModal").classList.remove("hidden");
-    JsBarcode("#barcode", inv.invoiceNo, { format: "CODE128", width: 2, height: 50, displayValue: true });
-    const methodDisp = inv.paymentRef ? `${inv.paymentMethod || "Cash"} (${inv.paymentRef})` : (inv.paymentMethod || "Cash");
-    document.getElementById("receiptDetails").innerHTML = `
-      <div class="receipt-row"><span>Invoice No:</span><strong>${inv.invoiceNo}</strong></div>
-      <div class="receipt-row"><span>Date:</span><span>${inv.invoiceDate}</span></div>
-      <div class="receipt-row"><span>Passenger:</span><strong>${inv.customerName}</strong></div>
-      <div class="receipt-row"><span>Mobile:</span><span>${inv.mobileNo}</span></div>
-      <div class="receipt-row"><span>PNR / Ticket:</span><strong>${inv.pnr}</strong></div>
-      <div class="receipt-row"><span>Travel Date:</span><span>${inv.travelDate} (${inv.tripType})</span></div>
-      <div class="receipt-row"><span>Supplier:</span><span>${inv.supplierName || "-"}</span></div>
-      <div class="receipt-row"><span>Payment Method:</span><span>${methodDisp}</span></div>
-      <div class="receipt-row"><span>Total Amount:</span><strong>${Number(inv.saleAmount || 0).toLocaleString()}</strong></div>
-      <div class="receipt-row"><span>Jama (Paid):</span><span>${Number(inv.paidAmount || 0).toLocaleString()}</span></div>
-      <div class="receipt-row" style="color:#b91c1c;"><span>Pending Credit:</span><strong>${Number(inv.creditBalance || 0).toLocaleString()}</strong></div>
-    `;
-  }
-
-  function closeReceipt() {
-    activeReceiptInvoice = null;
-    document.getElementById("receiptModal").classList.add("hidden");
+    showToast(res.message);
+    if (res.success) loadUsersList();
   }
 </script>
 </body>
